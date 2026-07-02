@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import matches, predictions
+from app.routers import matches, predictions, teams
 
 # FastAPI 애플리케이션의 진입점(entry point).
 # uvicorn app.main:app 명령으로 이 app 객체를 실행한다.
@@ -24,6 +24,7 @@ app.add_middleware(
 # 라우터(router) 등록: 기능별로 분리된 엔드포인트 묶음을 앱에 연결한다.
 # prefix가 붙으므로 matches.router 안의 "/"는 실제로 "/api/matches/"가 된다.
 # tags는 /docs(Swagger UI)에서 엔드포인트를 그룹으로 묶어 보여주는 라벨 역할만 한다.
+app.include_router(teams.router, prefix="/api/teams", tags=["teams"])
 app.include_router(matches.router, prefix="/api/matches", tags=["matches"])
 app.include_router(predictions.router, prefix="/api/predictions", tags=["predictions"])
 
